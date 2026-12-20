@@ -1,0 +1,8 @@
+{
+  "scope": "增量生成令牌流分块发射器，按块大小步进发射增量并在遇到 EOS 令牌或流尾时原子闭合流。",
+  "domain": "游标位置、块大小与 EOS 位置组合共 24 组状态。",
+  "mutant": [
+    "    if st.done || st.cursor >= tokens.len {",
+    "    if st.done || st.cursor > tokens.len {"
+  ]
+}
