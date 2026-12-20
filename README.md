@@ -1,6 +1,6 @@
 # k-inference-stream
 
-K1736 · 增量生成输出 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1736 · 增量生成输出 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 增量生成令牌流分块发射器，按块大小步进发射增量并在遇到 EOS 令牌或流尾时原子闭合流。
 
@@ -11,7 +11,7 @@ K1736 · 增量生成输出 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import inference_stream;`：
 
 ```sh
-k add kense-labs/k-inference-stream --version "^0.1.0"
+k add kense-labs/k-inference-stream --version "^0.1.1"
 k lock
 k audit
 ```
