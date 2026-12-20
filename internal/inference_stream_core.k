@@ -1,4 +1,4 @@
-namespace core;
+namespace inference_stream_core;
 
 import std;
 

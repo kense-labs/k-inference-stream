@@ -1,7 +1,7 @@
 namespace inference_stream;
 
 import std;
-import .internal.core;
+import .internal.inference_stream_core;
 
 struct StreamState {
     cursor:    i64  = 0,
@@ -31,7 +31,7 @@ fn next_delta(st: StreamState&, tokens: const i64[:], chunk_size: i64) -> DeltaC
         st.done = true;
         return DeltaChunk { ok: false, rc: 2, finished: true, .. };
     }
-    let lim = core::min_i(st.cursor + chunk_size, tokens.len);
+    let lim = inference_stream_core::min_i(st.cursor + chunk_size, tokens.len);
     var count: i64 = 0;
     var last:  i64 = -1;
     var hit_eos = false;
