@@ -17,13 +17,13 @@ struct DeltaChunk {
     last_token: i64  = -1,
 }
 
-fn stream_diagnostic(rc: i64) -> const u8[:] {
+inline fn stream_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid chunk size or stream state"; }
     return "stream already finished";
 }
 
-fn next_delta(st: StreamState&, tokens: const i64[:], chunk_size: i64) -> DeltaChunk {
+inline fn next_delta(st: StreamState&, tokens: const i64[:], chunk_size: i64) -> DeltaChunk {
     if chunk_size < 1 || st.cursor < 0 {
         return DeltaChunk { ok: false, rc: 1, .. };
     }
@@ -31,12 +31,13 @@ fn next_delta(st: StreamState&, tokens: const i64[:], chunk_size: i64) -> DeltaC
         st.done = true;
         return DeltaChunk { ok: false, rc: 2, finished: true, .. };
     }
-    let lim = inference_stream_core::min_i(st.cursor + chunk_size, tokens.len);
+    let cur0 = st.cursor;
+    let lim = inference_stream_core::min_i(cur0 + chunk_size, tokens.len);
     var count: i64 = 0;
     var last:  i64 = -1;
     var hit_eos = false;
-    for i in st.cursor..lim {
-        let tok = tokens[i];
+    for i in cur0..lim {
+        let tok = if i >= 0 && i < tokens.len { tokens[i] } else { 0 };
         count += 1;
         last = tok;
         st.cursor = i + 1;
